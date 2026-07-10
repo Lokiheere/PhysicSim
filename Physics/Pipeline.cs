@@ -27,9 +27,9 @@ namespace Physics
             
             float deltaTime = (float)e.Time;
 
-            Object.Mass = 1.0f;
+            Object.Mass = 1.0f; 
             
-            if (Object.GetPosition().Y < -0.5f)
+            if (Object.Position.Y < -0.5f)
             {
                 Physics.AppliedForce(Object, new Vector2(0.0f, 1.0f), deltaTime);
             }

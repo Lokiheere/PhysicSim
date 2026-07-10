@@ -5,20 +5,16 @@ namespace Physics
 {
     public class Quad
     {
-        private int VertexBufferObject;
-        private int VertexArrayObject;
-        private int ElementBufferObject;
-        private uint[] indices;
-        private float[] squareVerts;
-        private Vector2 position;
-        private Vector2 velocity;
-        private float mass;
+        private int _vertexBufferObject;
+        private int _vertexArrayObject;
+        private int _elementBufferObject;
+        private uint[] _indices;
+        private Vector2 _position;
+        private Vector2 _velocity;
+        private float _mass;
 
         public void Square()
         {
-            position = new Vector2(0, 0);
-            velocity = new Vector2(0, 0);
-
             float[] vertices2 =
             {
                 -0.5f, 0.5f, 0.0f, //Top-left vertex 0
@@ -27,19 +23,19 @@ namespace Physics
                 -0.5f, -0.5f, 0.0f, //Bottom-left vertex 3
             };
 
-            indices = new uint[]
+            _indices = new uint[]
             {
                 0, 1, 2,
                 2, 3, 0
             };
             
-            VertexBufferObject = GL.GenBuffer();
-            VertexArrayObject = GL.GenVertexArray();
-            ElementBufferObject = GL.GenBuffer();
+            _vertexBufferObject = GL.GenBuffer();
+            _vertexArrayObject = GL.GenVertexArray();
+            _elementBufferObject = GL.GenBuffer();
 
-            GL.BindVertexArray(VertexArrayObject);
+            GL.BindVertexArray(_vertexArrayObject);
 
-            GL.BindBuffer(BufferTarget.ArrayBuffer, VertexBufferObject);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
 
             GL.BufferData(BufferTarget.ArrayBuffer, vertices2.Length * sizeof(float), vertices2,
                 BufferUsageHint.StaticDraw);
@@ -48,8 +44,8 @@ namespace Physics
             GL.EnableVertexAttribArray(0);
 
             //EBO BUFFER SETUP
-            GL.BindBuffer(BufferTarget.ElementArrayBuffer, ElementBufferObject);
-            GL.BufferData(BufferTarget.ElementArrayBuffer, indices.Length * sizeof(uint), indices,
+            GL.BindBuffer(BufferTarget.ElementArrayBuffer, _elementBufferObject);
+            GL.BufferData(BufferTarget.ElementArrayBuffer, _indices.Length * sizeof(uint), _indices,
                 BufferUsageHint.StaticDraw);
             GL.BindBuffer(BufferTarget.ElementArrayBuffer, 0);
             //////
@@ -59,9 +55,6 @@ namespace Physics
 
         public void Triangle()
         {
-            position = new Vector2(0, 0);
-            velocity = new Vector2(0, 0);
-            
             float[] vertices =
             {
                 -0.5f, -0.5f, 0.0f, //Bottom-left vertex
@@ -69,12 +62,12 @@ namespace Physics
                 0.0f, 0.5f, 0.0f, //Top vertex
             };
 
-            VertexBufferObject = GL.GenBuffer();
-            VertexArrayObject = GL.GenVertexArray();
+            _vertexBufferObject = GL.GenBuffer();
+            _vertexArrayObject = GL.GenVertexArray();
 
-            GL.BindVertexArray(VertexArrayObject);
+            GL.BindVertexArray(_vertexArrayObject);
 
-            GL.BindBuffer(BufferTarget.ArrayBuffer, VertexBufferObject);
+            GL.BindBuffer(BufferTarget.ArrayBuffer, _vertexBufferObject);
 
             GL.BufferData(BufferTarget.ArrayBuffer, vertices.Length * sizeof(float), vertices,
                 BufferUsageHint.StaticDraw);
@@ -87,25 +80,26 @@ namespace Physics
 
         public float Mass { get; set; } = 1.0f;
 
-        public int GetBufferObject() => VertexBufferObject;
+        public int GetBufferObject() => _vertexBufferObject;
 
-        public int GetVertexArrayObject() => VertexArrayObject;
+        public int GetVertexArrayObject() => _vertexArrayObject;
 
-        public int GetElementArrayObject() => ElementBufferObject;
+        public int GetElementArrayObject() => _elementBufferObject;
 
         public float[] GetCurrentVertices()
         {
             return new float[]
             {
-                -0.5f + GetPosition().X, 0.5f + GetPosition().Y, 0.0f,
-                0.5f + GetPosition().X, 0.5f + GetPosition().Y, 0.0f,
-                0.5f + GetPosition().X, -0.5f + GetPosition().Y, 0.0f,
-                -0.5f + GetPosition().X, -0.5f + GetPosition().Y, 0.0f,
+                -0.5f + Position.X, 0.5f + Position.Y, 0.0f,
+                0.5f + Position.X, 0.5f + Position.Y, 0.0f,
+                0.5f + Position.X, -0.5f + Position.Y, 0.0f,
+                -0.5f + Position.X, -0.5f + Position.Y, 0.0f,
             };
         }
-        
-        public ref Vector2 GetPosition() => ref position;
 
-        public ref Vector2 GetVelocity() => ref velocity;
+        //Trying these out and see how it goes
+        public Vector2 Position { get; set; } = new Vector2(0.0f, 0.0f);
+        
+        public Vector2 Velocity { get; set; } = new Vector2(0.0f, 0.0f);
     }
 }
