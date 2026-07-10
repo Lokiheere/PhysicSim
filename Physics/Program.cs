@@ -1,12 +1,12 @@
-﻿namespace Physics
+﻿namespace Physics;
+
+internal class MainClass
 {
-	class MainClass
-	{
-		public static void Main(string[] args)
-		{
-			using (Pipeline pipeline = new Pipeline(800, 600, "My physics lab")) {
-				pipeline.Run();
-			}
-		}
-	}
+    public static void Main(string[] args)
+    {
+        using (var pipeline = new Pipeline(800, 600, "My physics lab"))
+        {
+            pipeline.Run();
+        }
+    }
 }

@@ -4,59 +4,68 @@ using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
 using OpenTK.Mathematics;
 
-namespace Physics
+namespace Physics;
+
+public static class Physics
 {
-    public static class Physics
+    private static Vector2 _gravity = new(0.0f, -9.8f);
+
+    public static Vector2 SetCurrentNormalForce { get; private set; }
+
+    public static void MoveLeft(Quad obj, float moveSpeed)
     {
-        static private Vector2 gravity = new Vector2(0.0f, -9.8f);
-        
-        static public Vector2 normalForce {get; private set;}
-        
-        public static void MoveLeft(Quad obj, float moveSpeed)
-        {
-            
-        }
+    }
 
-        public static void AppliedForce(Quad obj, Vector2 force, float dt)
-        {
-            Vector2 acceleration = force / obj.Mass;
-            obj.Velocity += acceleration * dt;
-            obj.Position += obj.Velocity * dt;
-        }
-        
-        public static void AppliedNormalForce(Quad obj, Vector2 force, float dt, float ground)
-        {
-            Vector2 Position = obj.Position;
-            
-            Vector2 acceleration = force / obj.Mass;
-            obj.Velocity += acceleration * dt;
-            obj.Position += obj.Velocity * dt;
+    public static void AppliedForce(Quad obj, Vector2 force, float dt)
+    {
+        var acceleration = force / obj.Mass;
+        obj.Velocity += acceleration * dt;
+        obj.Position += obj.Velocity * dt;
+    }
 
-            bool OnGround = obj.Position.Y - 0.5f <= ground;
-            
-            if (OnGround)
+    //I should've really used Vector2.dot() for the normal force functions
+    public static void CalculateNormalForce(Quad obj, Vector2 force, float dt, float ground)
+    {
+        var position = obj.Position;
+        var velocity = obj.Velocity;
+
+        velocity += _gravity * dt;
+
+        var onGround = obj.Position.Y - 0.5f <= ground;
+
+        if (onGround)
+        {
+            position.Y = ground + 0.5f;
+
+            if (velocity.Y < 0)
             {
-                Position.Y = ground + 0.5f;
-            }
-            else
-            {
-                
+                velocity.Y = 0;
+                SetCurrentNormalForce = _gravity * obj.Mass;
             }
         }
-
-
-        public static void BasicGravity(Quad obj, Vector2 force, float dt)
+        else
         {
-            Vector2 newPos = obj.Position;
-            Vector2 acceleration = force / obj.Mass;
-            obj.Velocity += acceleration * dt;
-            newPos.Y += obj.Velocity.Y * obj.Mass;
+            SetCurrentNormalForce = Vector2.Zero;
         }
+        
+        position += velocity * dt;
+        obj.Position = position;
+        obj.Velocity = velocity;
+    }
 
-        public static void Collision(Vector2 position, Vector2 normal, Vector2 point, Quad obj, float size)
-        {
-            var distance = Vector2.Dot(point, normal);
-            //idk
+    public static void ApplyNormalForce(Quad obj, float ground)
+    {
+        // 0.5f is the size of the obj
+        // Need to refactor as a variable in the future but first need an implementation of obj resize
+        if (obj.Position.Y <= ground + 0.5f && obj.Velocity.Y < 0.0f) {
+            Vector2 normalForce = new Vector2(0, -_gravity.Y * obj.Mass);
+            obj.Velocity += normalForce * 0.016f;
         }
+    }
+    
+    public static void Collision(Vector2 position, Vector2 normal, Vector2 point, Quad obj, float size)
+    {
+        var distance = Vector2.Dot(point, normal);
+        //idk
     }
 }

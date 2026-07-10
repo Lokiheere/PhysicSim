@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Physics")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5cd2e8d6551e67a24073ad05f67bfd451b1cddda")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7a68fd853e674c24144c89ded5bc1b1fd89af769")]
 [assembly: System.Reflection.AssemblyProductAttribute("Physics")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Physics")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
