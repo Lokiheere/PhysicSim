@@ -1,8 +1,9 @@
+using System.Numerics;
 using OpenTK.Graphics.OpenGL;
 using OpenTK.Windowing.Common;
 using OpenTK.Windowing.Desktop;
 using OpenTK.Windowing.GraphicsLibraryFramework;
-using OpenTK.Mathematics;
+using Vector2 = OpenTK.Mathematics.Vector2;
 
 namespace Physics;
 
@@ -11,7 +12,7 @@ public static class Physics
     private static Vector2 _gravity = new(0.0f, -9.8f);
 
     public static Vector2 SetCurrentNormalForce { get; private set; }
-
+    
     public static void MoveLeft(Quad obj, float moveSpeed)
     {
     }
@@ -63,9 +64,24 @@ public static class Physics
         }
     }
     
-    public static void Collision(Vector2 position, Vector2 normal, Vector2 point, Quad obj, float size)
+    public static void Collision(Quad obj, float size)
     {
-        var distance = Vector2.Dot(point, normal);
-        //idk
+        Vector2 _normal = new Vector2(1.0f, -1.0f);
+        _normal.Normalize();
+        
+        Vector2 objectSpeed = obj.Velocity; 
+        Vector2 objectPosition = obj.Position;
+        
+        float distanceFromLine = Vector2.Dot(objectPosition, _normal);
+        
+        if (distanceFromLine < 0.5f + size/2)
+        {
+            float speedAlongNormal = Vector2.Dot(objectSpeed,_normal);
+            float speedAlongPoint = Vector2.Dot(objectSpeed, -(_normal));
+
+            if (speedAlongNormal <= 0)
+            {
+            }
+        }        
     }
 }
